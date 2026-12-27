@@ -1,0 +1,49 @@
+/* Jazz glass: classical-painting feel via layered CSS colour, near-transparent panels. */
+*{box-sizing:border-box}
+:root{--radius:18px;--pad:20px;--accent:#0b5cad;--danger:#b3261e}
+html[data-theme="glass"] body{
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgba(212,175,55,.55), transparent 60%),
+    radial-gradient(55% 45% at 85% 15%, rgba(70,110,160,.60), transparent 60%),
+    radial-gradient(70% 60% at 50% 95%, rgba(120,60,40,.55), transparent 65%),
+    linear-gradient(160deg,#2c3e57,#5a4632 55%,#26343f);
+  --panel:rgba(255,255,255,.14);--text:#fdfbf7;--muted:rgba(253,251,247,.78);
+  --border:rgba(255,255,255,.35);--field:rgba(255,255,255,.18);--on-accent:#fff}
+html[data-theme="dark"] body{background:#101418;--panel:#1a2027;--text:#f2f4f7;--muted:#a7b0ba;--border:#333d47;--field:#232b34;--on-accent:#fff}
+html[data-theme="day"] body{background:#f4f5f8;--panel:#ffffff;--text:#171b20;--muted:#55606b;--border:#d7dce2;--field:#fff;--on-accent:#fff}
+@media (prefers-color-scheme:dark){html[data-theme="system"] body{background:#101418;--panel:#1a2027;--text:#f2f4f7;--muted:#a7b0ba;--border:#333d47;--field:#232b34;--on-accent:#fff}}
+@media (prefers-color-scheme:light){html[data-theme="system"] body{background:#f4f5f8;--panel:#fff;--text:#171b20;--muted:#55606b;--border:#d7dce2;--field:#fff;--on-accent:#fff}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);min-height:100vh}
+.shell{max-width:880px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:var(--pad);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+header.panel{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:16px 0 6px}
+p{line-height:1.55;max-width:68ch}.muted{color:var(--muted)}
+.badge{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:12px}
+.controls{display:flex;gap:12px}.field{display:grid;gap:6px;margin-bottom:12px}
+label{font-size:13px;font-weight:600}
+select,input{background:var(--field);color:var(--text);border:1px solid var(--border);
+  border-radius:calc(var(--radius) - 8px);padding:9px 11px;font-size:15px;min-height:42px}
+.incident-grid{display:grid;gap:10px;margin-bottom:12px}
+.incident{text-align:left;background:var(--field);color:var(--text);border:1px solid var(--border);
+  border-radius:calc(var(--radius) - 6px);padding:12px 14px;cursor:pointer;font-size:15px;line-height:1.45}
+.incident[aria-checked="true"]{border:2px solid var(--accent);outline:2px solid var(--accent);outline-offset:1px;font-weight:600}
+.incident .meta{display:block;font-size:13px;color:var(--muted);font-weight:400}
+button{display:inline-flex;align-items:center;gap:8px;border-radius:calc(var(--radius) - 8px);
+  padding:11px 18px;font-size:15px;cursor:pointer;border:1px solid var(--border);
+  transition:transform .18s ease-out,opacity .18s ease-out;min-height:44px}
+button svg{width:18px;height:18px}
+button:active{transform:scale(.98)}
+.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.secondary{background:var(--field);color:var(--text)}
+.danger{background:transparent;color:var(--danger);border-color:var(--danger);font-weight:600}
+html[data-theme="glass"] .danger{color:#ffb4ab;border-color:#ffb4ab}
+button:disabled{opacity:.45;cursor:not-allowed}
+.decision-row{display:flex;align-items:center;gap:12px;margin-top:8px}.spacer{flex:1}
+.steps{line-height:1.6;padding-left:22px}.steps b{text-transform:none}
+.evidence{background:rgba(0,0,0,.35);color:#e8f0e8;border-radius:calc(var(--radius) - 8px);
+  padding:12px;overflow-x:auto;font-size:13px;line-height:1.55;white-space:pre-wrap}
+html[data-theme="day"] .evidence{background:#171b20}
+.memory-item{border-top:1px solid var(--border);padding:10px 0;font-size:14px;line-height:1.55}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}

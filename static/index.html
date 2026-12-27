@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K8s Incident Investigator</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="shell">
+  <header class="panel">
+    <div>
+      <h1 data-i18n="title">K8s Incident Investigator</h1>
+      <p class="muted" data-i18n="subtitle">Read-only agent. Sample data. It suggests a fix, a human approves, nothing is executed.</p>
+      <span class="badge" data-i18n="badge">MVP · sample data · not connected to a real cluster</span>
+    </div>
+    <div class="controls">
+      <div class="field">
+        <label for="lang" data-i18n="language">Language</label>
+        <select id="lang">
+          <option value="en" selected>English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="mr">मराठी</option>
+          <option value="ar">العربية</option>
+          <option value="ur">اردو</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="theme" data-i18n="theme">Theme</label>
+        <select id="theme">
+          <option value="glass" selected>Glass</option>
+          <option value="dark">Dark</option>
+          <option value="system">System</option>
+          <option value="day">Day</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel" aria-labelledby="pick-h">
+    <h2 id="pick-h" data-i18n="pick">1. Pick an incident</h2>
+    <div id="incidents" class="incident-grid" role="radiogroup" aria-label="Incidents"></div>
+    <p id="pick-hint" class="muted" data-i18n="pickHint">Select one incident, then run the investigation.</p>
+    <button id="investigate" class="primary" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span data-i18n="investigate">Investigate (read-only)</span>
+    </button>
+    <p id="investigate-reason" class="muted" data-i18n="needPick">Pick an incident first — that is why this button is disabled.</p>
+  </section>
+
+  <section class="panel" id="result-panel" hidden aria-labelledby="result-h">
+    <h2 id="result-h" data-i18n="result">2. Investigation result</h2>
+    <ol id="steps" class="steps"></ol>
+    <h3 data-i18n="cause">Root cause</h3>
+    <p id="cause"></p>
+    <h3 data-i18n="evidence">Evidence (quoted from sample events/logs)</h3>
+    <pre id="evidence" class="evidence"></pre>
+    <h3 data-i18n="fix">Suggested fix</h3>
+    <p id="fix"></p>
+    <h3 data-i18n="risk">Risk note</h3>
+    <p id="risk" class="muted"></p>
+
+    <h2 data-i18n="approveH">3. Human approval gate</h2>
+    <div class="field">
+      <label for="decided-by" data-i18n="yourName">Your name (for the audit log)</label>
+      <input id="decided-by" type="text" autocomplete="name" placeholder="e.g. Saurabh">
+    </div>
+    <div class="field">
+      <label for="note" data-i18n="note">Decision note (optional)</label>
+      <input id="note" type="text" placeholder="">
+    </div>
+    <div class="decision-row">
+      <button id="approve" class="primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span data-i18n="approve">Approve fix</span>
+      </button>
+      <span class="spacer"></span>
+      <button id="reject" class="danger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <span data-i18n="reject">Reject fix</span>
+      </button>
+    </div>
+    <p id="decision-status" class="muted" role="status"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="memory-h">
+    <h2 id="memory-h" data-i18n="memory">Memory and audit log</h2>
+    <p class="muted" data-i18n="memoryHint">Past investigations and decisions, stored locally in SQLite. Survives restart.</p>
+    <button id="refresh-memory" class="secondary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+      <span data-i18n="refresh">Refresh</span>
+    </button>
+    <div id="memory-list"></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
